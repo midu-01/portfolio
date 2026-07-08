@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary meta -->
+    <title>Midu Mojumder — Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Midu Mojumder, a software engineer building scalable full-stack systems, APIs, and thoughtful interfaces — with 2000+ competitive programming problems solved."
+    />
+    <meta name="author" content="Midu Mojumder" />
+    <!-- Update to your deployed domain. -->
+    <link rel="canonical" href="https://midumojumder.dev/" />
+
+    <!-- Theme color follows the paper / dark backgrounds -->
+    <meta
+      name="theme-color"
+      content="#faf7f3"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#211d1a"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Midu Mojumder" />
+    <meta property="og:title" content="Midu Mojumder — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Software engineer building scalable full-stack systems and thoughtful interfaces — with 2000+ competitive programming problems solved."
+    />
+    <meta property="og:url" content="https://midumojumder.dev/" />
+    <meta property="og:image" content="https://midumojumder.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Midu Mojumder — Software Engineer portfolio"
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Midu Mojumder — Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Software engineer building scalable full-stack systems and thoughtful interfaces — with 2000+ competitive programming problems solved."
+    />
+    <meta name="twitter:image" content="https://midumojumder.dev/og.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Midu Mojumder — Software Engineer portfolio"
+    />
+
+    <script>
+      // Apply the persisted theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var system = window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (stored === 'dark' || ((!stored || stored === 'system') && system)) {
+            document.documentElement.classList.add('dark')
+          }
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

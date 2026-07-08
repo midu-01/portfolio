@@ -1,0 +1,2 @@
+# Feature modules live here (e.g. features/projects, features/auth).
+# Each feature owns its components, hooks, and API calls.

@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system — "editorial paper" light theme + a true dark theme, warmed
+ * throughout with a single terracotta accent. Tokens are the shadcn/ui names
+ * so every ui/ primitive picks them up automatically; `primary`/`ring` carry
+ * the accent, the neutrals carry a slight warm hue (oklch h ~= 60–80).
+ */
+@theme inline {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Editorial container width — a touch narrower than shadcn's default. */
+  --breakpoint-2xl: 96rem;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Warm paper */
+  --background: oklch(0.9911 0.0034 78);
+  --foreground: oklch(0.235 0.0092 62);
+
+  --card: oklch(0.997 0.0022 78);
+  --card-foreground: oklch(0.235 0.0092 62);
+  --popover: oklch(0.997 0.0022 78);
+  --popover-foreground: oklch(0.235 0.0092 62);
+
+  /* Terracotta accent */
+  --primary: oklch(0.627 0.1503 39.3);
+  --primary-foreground: oklch(0.991 0.006 78);
+
+  --secondary: oklch(0.958 0.006 75);
+  --secondary-foreground: oklch(0.235 0.0092 62);
+  --muted: oklch(0.958 0.006 75);
+  /* Darkened from 0.53 → 0.505 so small/secondary copy clears WCAG AA (4.5:1)
+     on the near-white paper background. */
+  --muted-foreground: oklch(0.505 0.014 62);
+  --accent: oklch(0.949 0.011 60);
+  --accent-foreground: oklch(0.235 0.0092 62);
+
+  --destructive: oklch(0.577 0.245 27.325);
+
+  --border: oklch(0.908 0.008 70);
+  --input: oklch(0.908 0.008 70);
+  --ring: oklch(0.627 0.1503 39.3);
+}
+
+.dark {
+  /* True dark, warmed */
+  --background: oklch(0.19 0.006 62);
+  --foreground: oklch(0.94 0.005 80);
+
+  --card: oklch(0.225 0.008 62);
+  --card-foreground: oklch(0.94 0.005 80);
+  --popover: oklch(0.225 0.008 62);
+  --popover-foreground: oklch(0.94 0.005 80);
+
+  /* Brighter terracotta so it holds on dark */
+  --primary: oklch(0.68 0.15 41);
+  --primary-foreground: oklch(0.19 0.01 60);
+
+  --secondary: oklch(0.27 0.009 62);
+  --secondary-foreground: oklch(0.94 0.005 80);
+  --muted: oklch(0.27 0.009 62);
+  --muted-foreground: oklch(0.71 0.011 75);
+  --accent: oklch(0.3 0.011 62);
+  --accent-foreground: oklch(0.94 0.005 80);
+
+  --destructive: oklch(0.704 0.191 22.216);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.68 0.15 41);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  ::selection {
+    @apply bg-primary/20;
+  }
+
+  /* Respect the OS "reduce motion" preference for CSS-driven motion (Framer
+     Motion is handled globally by <MotionConfig reducedMotion="user">). */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility card-hover {
+  /* Shared subtle lift for interactive cards. */
+  @apply transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:shadow-md;
+}
